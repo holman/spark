@@ -76,3 +76,16 @@ it_equalizes_at_midtier_on_same_data() {
 
   test $graph = '▅▅▅▅'
 }
+
+it_rejects_non_numeric_data() {
+  bin="$PWD/${spark#./}"
+  dir="$(mktemp -d)"
+  # run where a relative, dot-free path works: spark strips text after a "."
+  if (cd "$dir" && echo '4 a[$(touch>pwned)] 2' | "$bin" 2>/dev/null); then
+    rm -rf "$dir"; return 1
+  fi
+  if test -e "$dir/pwned"; then
+    rm -rf "$dir"; return 1
+  fi
+  rm -rf "$dir"
+}

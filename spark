@@ -50,6 +50,9 @@ spark()
     # round the number but that doesn't work on OS X (bash3) nor does
     # `awk '{printf "%.0f",$1}' <<< $n` work, so just cut it off
     n=${n%.*}
+    # only integers may reach (( )): bash evaluates anything else as an
+    # expression, which can run commands
+    [[ $n =~ ^[-+]?[0-9]+$ ]] || { echo "spark: not a number: $n" >&2; return 1; }
     (( n < min )) && min=$n
     (( n > max )) && max=$n
     numbers=$numbers${numbers:+ }$n
