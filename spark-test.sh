@@ -77,6 +77,22 @@ it_equalizes_at_midtier_on_same_data() {
   test $graph = '▅▅▅▅'
 }
 
+it_scales_negative_values_to_the_observed_range() {
+  test "$("$spark" -20 -10 -5)" = '▁▅█'
+}
+
+it_preserves_mixed_sign_scaling() {
+  test "$("$spark" 5 0 10 -20)" = '▆▅█▁'
+}
+
+it_centers_constant_negative_values() {
+  test "$("$spark" -5 -5 -5)" = '▅▅▅'
+}
+
+it_scales_values_above_the_32_bit_range() {
+  test "$("$spark" 4294967296 4294967297)" = '▁█'
+}
+
 it_rejects_non_numeric_data() {
   bin="$PWD/${spark#./}"
   dir="$(mktemp -d)"

@@ -41,8 +41,7 @@ spark()
 {
   local n numbers=
 
-  # find min/max values
-  local min=0xffffffff max=0
+  local min=0 max=0
 
   for n in ${@//,/ }
   do
@@ -53,8 +52,12 @@ spark()
     # only integers may reach (( )): bash evaluates anything else as an
     # expression, which can run commands
     [[ $n =~ ^[-+]?[0-9]+$ ]] || { echo "spark: not a number: $n" >&2; return 1; }
-    (( n < min )) && min=$n
-    (( n > max )) && max=$n
+    if [[ -z $numbers ]]; then
+      min=$n max=$n
+    else
+      (( n < min )) && min=$n
+      (( n > max )) && max=$n
+    fi
     numbers=$numbers${numbers:+ }$n
   done
 
