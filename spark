@@ -52,7 +52,9 @@ spark()
     n=${n%.*}
     # only integers may reach (( )): bash evaluates anything else as an
     # expression, which can run commands
-    [[ $n =~ ^[-+]?[0-9]+$ ]] || { echo "spark: not a number: $n" >&2; return 1; }
+    [[ $n =~ ^([-+]?)0*([0-9]+)$ ]] || { echo "spark: not a number: $n" >&2; return 1; }
+    # Strip leading zeroes so bash doesn't interpret the number as octal.
+    n=${BASH_REMATCH[1]}${BASH_REMATCH[2]}
     (( n < min )) && min=$n
     (( n > max )) && max=$n
     numbers=$numbers${numbers:+ }$n

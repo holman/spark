@@ -42,6 +42,18 @@ it_handles_decimals() {
   test $graph = '▁█'
 }
 
+it_handles_zero_padded_numbers() {
+  graph="$($spark 00,08,09,010)"
+
+  test "$graph" = '▁▆▇█'
+}
+
+it_handles_signed_zero_padded_decimals() {
+  graph="$(echo '-010.5 +010 000 10' | $spark)"
+
+  test "$graph" = '▁█▄█'
+}
+
 it_charts_100_lt_300() {
   data="1,2,3,4,100,5,10,20,50,300"
   graph="$($spark $data)"
